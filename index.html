@@ -15,117 +15,184 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background: #fdf6f1;
+      background: #f8f2ec;
       color: #2b1810;
-      padding-bottom: 115px;
+      padding-bottom: 112px;
     }
 
-    header {
-      background: linear-gradient(135deg, #2d130a, #5a2714);
-      color: #fff;
+    /* HERO SOFISTICADO */
+    .hero {
+      position: relative;
+      height: 290px;
+      background: #221009;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
       text-align: center;
-      padding: 22px 16px;
-      box-shadow: 0 6px 18px rgba(45, 19, 10, 0.18);
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 12px 28px rgba(34, 16, 9, 0.22);
     }
 
-    header h1 {
-      font-size: 1.65rem;
-      letter-spacing: 0.4px;
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.76) saturate(1.08);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(24, 10, 5, 0.18) 0%,
+        rgba(24, 10, 5, 0.55) 55%,
+        rgba(24, 10, 5, 0.92) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 24px 20px 26px;
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(217, 160, 91, 0.22);
+      border: 1px solid rgba(235, 192, 134, 0.55);
+      color: #f6dfb8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #fffaf4;
+      letter-spacing: 0.6px;
       margin-bottom: 6px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
 
-    header p {
+    .hero p {
       font-size: 0.92rem;
-      color: #f8e3d6;
+      color: #eedfd2;
+      line-height: 1.4;
     }
 
     .container {
-      max-width: 640px;
+      max-width: 600px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 18px 16px 10px;
     }
 
-    .vitrine {
-      width: 100%;
-      max-height: 240px;
-      object-fit: cover;
+    /* INFO RÁPIDA EM FAIXA */
+    .info-strip {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #e7d4c5;
       border-radius: 14px;
-      margin-bottom: 14px;
+      padding: 12px 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(43, 24, 16, 0.05);
+      text-align: center;
+    }
+
+    .info-item {
+      flex: 1;
+    }
+
+    .info-item small {
       display: block;
-      border: 2px solid #e7cbb9;
-      box-shadow: 0 8px 20px rgba(43, 24, 16, 0.08);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #8c6b58;
+      margin-bottom: 2px;
+      font-weight: 700;
     }
 
-    .aviso {
-      background: #fff2e6;
-      border: 1.5px solid #e5b899;
-      border-left: 5px solid #9c4616;
-      padding: 13px 15px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      line-height: 1.45;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 12px rgba(156, 70, 22, 0.06);
+    .info-item strong {
+      font-size: 0.82rem;
+      color: #341a0f;
     }
 
+    .section-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7c5844;
+      margin: 6px 0 12px 2px;
+    }
+
+    /* CARDS DE SABORES */
     @keyframes pulsarBorda {
       0% {
-        box-shadow: 0 0 0 0 rgba(180, 83, 25, 0.45), 0 8px 20px rgba(122, 53, 16, 0.14);
+        box-shadow: 0 0 0 0 rgba(184, 92, 42, 0.45), 0 8px 22px rgba(92, 42, 18, 0.14);
       }
       70% {
-        box-shadow: 0 0 0 8px rgba(180, 83, 25, 0), 0 8px 20px rgba(122, 53, 16, 0.14);
+        box-shadow: 0 0 0 8px rgba(184, 92, 42, 0), 0 8px 22px rgba(92, 42, 18, 0.14);
       }
       100% {
-        box-shadow: 0 0 0 0 rgba(180, 83, 25, 0), 0 8px 20px rgba(122, 53, 16, 0.14);
+        box-shadow: 0 0 0 0 rgba(184, 92, 42, 0), 0 8px 22px rgba(92, 42, 18, 0.14);
       }
     }
 
     .card {
       background: #ffffff;
-      border: 2px solid #ead4c7;
-      border-radius: 14px;
+      border: 1.5px solid #e9d7c9;
+      border-radius: 16px;
       padding: 12px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 13px;
-      transition: transform 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
-      box-shadow: 0 4px 12px rgba(43, 24, 16, 0.05);
-    }
-
-    .card:active {
-      transform: scale(0.985);
-      border-color: #c86428;
+      gap: 13px;
+      margin-bottom: 12px;
+      transition: transform 0.2s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+      box-shadow: 0 4px 12px rgba(43, 24, 16, 0.045);
     }
 
     .card.ativo {
-      border-color: #b84a14;
-      background: #fffaf6;
+      border-color: #a8481b;
+      background: #fffaf5;
       transform: translateY(-2px);
-      animation: pulsarBorda 0.65s ease;
-    }
-
-    .card.ativo .badge-qtd {
-      opacity: 1;
-      transform: scale(1);
+      animation: pulsarBorda 0.6s ease;
     }
 
     .card img {
-      width: 82px;
-      height: 82px;
+      width: 78px;
+      height: 78px;
       object-fit: cover;
-      border-radius: 11px;
+      border-radius: 12px;
       flex-shrink: 0;
-      border: 1.5px solid #edd8cb;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      border: 1.5px solid #edd9ca;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
 
     .card.ativo img {
-      border-color: #b84a14;
+      border-color: #a8481b;
       transform: scale(1.03);
     }
 
@@ -137,168 +204,214 @@
     .topo-info {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .info h2 {
-      font-size: 1.06rem;
+      font-size: 1.03rem;
+      font-weight: 700;
       color: #2b1810;
     }
 
     .badge-qtd {
-      font-size: 0.74rem;
-      font-weight: bold;
-      background: #b84a14;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: #a8481b;
       color: #fff;
       padding: 2px 8px;
       border-radius: 999px;
       opacity: 0;
-      transform: scale(0.85);
+      transform: scale(0.8);
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
+    .card.ativo .badge-qtd {
+      opacity: 1;
+      transform: scale(1);
+    }
+
     .preco {
-      font-weight: bold;
-      color: #8c3b12;
-      font-size: 0.98rem;
+      font-weight: 700;
+      color: #8a3d17;
+      font-size: 0.94rem;
     }
 
     .controles {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .btn-qtd {
-      width: 36px;
-      height: 36px;
-      border: 1.5px solid #5a2714;
+      width: 35px;
+      height: 35px;
+      border: none;
       border-radius: 10px;
-      background: #3b1d12;
+      background: #36190f;
       color: #fff;
-      font-size: 1.2rem;
-      font-weight: bold;
+      font-size: 1.15rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.14s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-qtd:hover {
-      background: #5a2714;
-      box-shadow: 0 0 0 3px rgba(184, 74, 20, 0.2);
+      transition: transform 0.14s ease, background-color 0.2s ease;
     }
 
     .btn-qtd:active {
       transform: scale(0.88);
-      background: #b84a14;
-      border-color: #b84a14;
+      background: #a8481b;
     }
 
     .qtd {
-      min-width: 24px;
+      min-width: 22px;
       text-align: center;
-      font-weight: bold;
-      font-size: 1.02rem;
+      font-weight: 800;
+      font-size: 1rem;
       transition: transform 0.18s ease, color 0.2s ease;
     }
 
     .qtd.pulse {
       transform: scale(1.25);
-      color: #b84a14;
+      color: #a8481b;
     }
 
+    /* SEÇÃO DE ENTREGA E PAGAMENTO */
     .box-opcoes {
-      background: #fff;
-      border: 2px solid #ead4c7;
-      border-radius: 14px;
-      padding: 15px;
-      margin-top: 16px;
-      box-shadow: 0 4px 12px rgba(43, 24, 16, 0.05);
-      transition: border-color 0.25s ease;
+      background: #ffffff;
+      border: 1.5px solid #e9d7c9;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-top: 18px;
+      box-shadow: 0 6px 18px rgba(43, 24, 16, 0.05);
     }
 
-    .box-opcoes:focus-within {
-      border-color: #b84a14;
-    }
-
-    .box-opcoes label {
+    .grupo-label {
       display: block;
-      font-weight: bold;
-      margin-bottom: 6px;
-      margin-top: 12px;
-      font-size: 0.92rem;
-      color: #3b1d12;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #36190f;
+      margin-bottom: 10px;
+      margin-top: 16px;
     }
 
-    .box-opcoes label:first-child {
+    .grupo-label:first-child {
       margin-top: 0;
     }
 
-    select, input, textarea {
+    .grid-opcoes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .opcao-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px 10px;
+      border-radius: 14px;
+      border: 1.5px solid #e4d0c1;
+      background: #fcf8f4;
+      color: #4a2d20;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .opcao-card:active {
+      transform: scale(0.96);
+    }
+
+    .opcao-card .opcao-titulo {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .opcao-card .opcao-sub {
+      font-size: 0.72rem;
+      color: #826250;
+    }
+
+    .opcao-card.selecionado {
+      border-color: #a8481b;
+      background: #fff4ec;
+      color: #2b140a;
+      box-shadow: 0 0 0 3px rgba(168, 72, 27, 0.12);
+    }
+
+    .opcao-card.selecionado .opcao-sub {
+      color: #8f3c16;
+      font-weight: 600;
+    }
+
+    input, textarea {
       width: 100%;
-      padding: 11px 12px;
-      border: 1.5px solid #d8baa8;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      background: #fffdfb;
+      padding: 12px 13px;
+      border: 1.5px solid #e2cec0;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      background: #fcf9f6;
       color: #2b1810;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
 
     textarea {
-      min-height: 74px;
+      min-height: 76px;
       resize: vertical;
     }
 
-    select:focus, input:focus, textarea:focus {
-      border-color: #b84a14;
-      box-shadow: 0 0 0 3px rgba(184, 74, 20, 0.18);
+    input:focus, textarea:focus {
+      background: #fff;
+      border-color: #a8481b;
+      box-shadow: 0 0 0 3px rgba(168, 72, 27, 0.14);
     }
 
+    /* BARRA INFERIOR */
     .barra-pedido {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(8px);
-      border-top: 2px solid #e6cbb9;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid #e7d4c5;
       padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 -6px 20px rgba(43, 24, 16, 0.09);
+      box-shadow: 0 -8px 22px rgba(43, 24, 16, 0.08);
+      z-index: 20;
     }
 
     .total-label {
-      font-size: 0.82rem;
-      color: #6c5245;
+      font-size: 0.78rem;
+      color: #7c5f4f;
+      font-weight: 600;
     }
 
     .total-valor {
-      font-size: 1.18rem;
-      font-weight: bold;
-      color: #2b1810;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #26140c;
     }
 
     .btn-enviar {
-      background: linear-gradient(135deg, #1d8a4b, #26a65b);
+      background: linear-gradient(135deg, #1b8648, #24a159);
       color: #fff;
-      border: 2px solid #17723d;
+      border: none;
       border-radius: 12px;
-      padding: 12px 18px;
-      font-size: 0.95rem;
-      font-weight: bold;
+      padding: 13px 20px;
+      font-size: 0.94rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 12px rgba(29, 138, 75, 0.25);
-    }
-
-    .btn-enviar:hover {
-      box-shadow: 0 0 0 4px rgba(38, 166, 91, 0.22), 0 6px 14px rgba(29, 138, 75, 0.3);
+      box-shadow: 0 6px 16px rgba(27, 134, 72, 0.28);
+      transition: transform 0.14s ease, box-shadow 0.2s ease;
     }
 
     .btn-enviar:active {
@@ -307,37 +420,64 @@
   </style>
 </head>
 <body>
-  <header>
-    <h1>JE Trufas</h1>
-    <p>Trufas artesanais sob encomenda • Entregas às quartas-feiras</p>
+  <header class="hero">
+    <img class="hero-img" src="trufas_vitrine.jpg" alt="Vitrine JE Trufas" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Encomendas até terça-feira</div>
+      <h1>JE Trufas</h1>
+      <p>Trufas artesanais feitas sob encomenda com recheios cremosos • Entregas às quartas</p>
+    </div>
   </header>
 
   <main class="container">
-    <img class="vitrine" src="trufas_vitrine.jpg" alt="Vitrine JE Trufas" />
-
-    <div class="aviso">
-      <strong>Como funciona:</strong> Encomendas até terça-feira. Entregas às quartas-feiras no <strong>Parque Social</strong> ou <strong>Parque da Cidade</strong>. Pagamento via <strong>Pix</strong> ou <strong>Dinheiro</strong>.
+    <div class="info-strip">
+      <div class="info-item">
+        <small>Prazo</small>
+        <strong>Até Terça</strong>
+      </div>
+      <div class="info-item">
+        <small>Entrega</small>
+        <strong>Quarta-feira</strong>
+      </div>
+      <div class="info-item">
+        <small>Pagamento</small>
+        <strong>Pix ou Dinheiro</strong>
+      </div>
     </div>
 
+    <div class="section-title">Escolha seus sabores</div>
     <div id="lista-produtos"></div>
 
     <div class="box-opcoes">
-      <label for="local-entrega">Local de entrega (quarta-feira)</label>
-      <select id="local-entrega">
-        <option value="Parque Social">Parque Social</option>
-        <option value="Parque da Cidade">Parque da Cidade</option>
-      </select>
+      <span class="grupo-label">Local de entrega (quarta-feira)</span>
+      <div class="grid-opcoes" id="grupo-local">
+        <button type="button" class="opcao-card selecionado" data-valor="Parque Social" onclick="selecionarOpcao('local', this)">
+          <span class="opcao-titulo">Parque Social</span>
+          <span class="opcao-sub">Retirada na quarta</span>
+        </button>
+        <button type="button" class="opcao-card" data-valor="Parque da Cidade" onclick="selecionarOpcao('local', this)">
+          <span class="opcao-titulo">Parque da Cidade</span>
+          <span class="opcao-sub">Retirada na quarta</span>
+        </button>
+      </div>
 
-      <label for="forma-pagamento">Forma de pagamento</label>
-      <select id="forma-pagamento">
-        <option value="Pix">Pix</option>
-        <option value="Dinheiro">Dinheiro</option>
-      </select>
+      <span class="grupo-label">Forma de pagamento</span>
+      <div class="grid-opcoes" id="grupo-pagamento">
+        <button type="button" class="opcao-card selecionado" data-valor="Pix" onclick="selecionarOpcao('pagamento', this)">
+          <span class="opcao-titulo">Pix</span>
+          <span class="opcao-sub">Rápido e sem troco</span>
+        </button>
+        <button type="button" class="opcao-card" data-valor="Dinheiro" onclick="selecionarOpcao('pagamento', this)">
+          <span class="opcao-titulo">Dinheiro</span>
+          <span class="opcao-sub">Pagamento na entrega</span>
+        </button>
+      </div>
 
-      <label for="nome-cliente">Seu nome (opcional)</label>
+      <label class="grupo-label" for="nome-cliente">Seu nome (opcional)</label>
       <input type="text" id="nome-cliente" placeholder="Ex.: João" />
 
-      <label for="observacoes-cliente">Observações (opcional)</label>
+      <label class="grupo-label" for="observacoes-cliente">Observações (opcional)</label>
       <textarea id="observacoes-cliente" placeholder="Ex.: Troco pra 20"></textarea>
     </div>
   </main>
@@ -363,6 +503,22 @@
 
     const quantidades = {};
     sabores.forEach(s => quantidades[s.id] = 0);
+
+    let localSelecionado = "Parque Social";
+    let pagamentoSelecionado = "Pix";
+
+    function selecionarOpcao(tipo, botao) {
+      const grupoId = tipo === "local" ? "grupo-local" : "grupo-pagamento";
+      const botoes = document.querySelectorAll(`#${grupoId} .opcao-card`);
+      botoes.forEach(b => b.classList.remove("selecionado"));
+      botao.classList.add("selecionado");
+
+      if (tipo === "local") {
+        localSelecionado = botao.getAttribute("data-valor");
+      } else {
+        pagamentoSelecionado = botao.getAttribute("data-valor");
+      }
+    }
 
     function formatarMoeda(valor) {
       return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -418,7 +574,7 @@
           cardEl.classList.add("ativo");
           cardEl.style.animation = "none";
           void cardEl.offsetWidth;
-          cardEl.style.animation = "pulsarBorda 0.65s ease";
+          cardEl.style.animation = "pulsarBorda 0.6s ease";
         } else {
           cardEl.classList.remove("ativo");
           cardEl.style.animation = "none";
@@ -447,8 +603,6 @@
         return;
       }
 
-      const local = document.getElementById("local-entrega").value;
-      const pagamento = document.getElementById("forma-pagamento").value;
       const nome = document.getElementById("nome-cliente").value.trim();
       const observacoes = document.getElementById("observacoes-cliente").value.trim();
 
@@ -461,8 +615,8 @@
       });
       linhas.push("");
       linhas.push("*Total:* " + formatarMoeda(calcularTotal()));
-      linhas.push("*Entrega (quarta-feira):* " + local);
-      linhas.push("*Pagamento:* " + pagamento);
+      linhas.push("*Entrega (quarta-feira):* " + localSelecionado);
+      linhas.push("*Pagamento:* " + pagamentoSelecionado);
       if (observacoes) linhas.push("*Observações:* " + observacoes);
 
       const texto = encodeURIComponent(linhas.join("\n"));
