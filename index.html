@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>JE Trufas | Trufas Artesanais sob Encomenda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-soft: #F4EDE4;
+      --cocoa-900: #26140D;
+      --cocoa-700: #4D2B1E;
+      --cocoa-500: #7D5644;
+      --gold: #C58A3E;
+      --gold-light: #F4E7D3;
+      --whatsapp: #1FA855;
+      --whatsapp-dark: #178743;
+      --border: rgba(38, 20, 13, 0.08);
+      --shadow-sm: 0 4px 16px rgba(38, 20, 13, 0.04);
+      --shadow-lg: 0 16px 36px rgba(38, 20, 13, 0.1);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--cocoa-900);
+      line-height: 1.5;
+      padding-bottom: 165px;
+    }
+    .container { max-width: 500px; margin: 0 auto; padding: 0 16px; }
+    .top-banner {
+      background: var(--cocoa-900);
+      color: #F7EFE6;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 9px 12px;
+      letter-spacing: 0.02em;
+    }
+    .top-banner span { color: #E8B56B; font-weight: 700; }
+    header {
+      padding: 16px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cocoa-900), var(--cocoa-700));
+      color: #E8B56B;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .brand-text p { font-size: 0.74rem; color: var(--cocoa-500); font-weight: 500; }
+    .pill-status {
+      background: var(--gold-light);
+      color: var(--cocoa-700);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .hero-image-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #F0E8DD;
+    }
+    .hero-image-wrapper img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(38, 20, 13, 0.82);
+      backdrop-filter: blur(8px);
+      color: #FFF;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .hero-caption { text-align: center; padding: 12px 6px 4px; }
+    .hero-caption h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.48rem;
+      line-height: 1.2;
+      color: var(--cocoa-900);
+    }
+    .hero-caption p { font-size: 0.8rem; color: var(--cocoa-500); margin-top: 4px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 22px 0 12px;
+    }
+    .section-head h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; }
+    .section-head span { font-size: 0.76rem; color: var(--cocoa-500); font-weight: 500; }
+    .menu-list { display: flex; flex-direction: column; gap: 12px; }
+    .truffle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .truffle-card.selected { border-color: var(--gold); background: #FFFDF9; }
+    .truffle-thumb {
+      width: 76px;
+      height: 76px;
+      border-radius: 12px;
+      background: #F4EDE4;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(38, 20, 13, 0.06);
+    }
+    .truffle-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .truffle-info { flex: 1; min-width: 0; }
+    .truffle-tag {
+      display: inline-block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      margin-bottom: 1px;
+    }
+    .truffle-title { font-size: 0.94rem; font-weight: 700; color: var(--cocoa-900); }
+    .truffle-desc { font-size: 0.76rem; color: var(--cocoa-500); margin-top: 1px; line-height: 1.25; }
+    .truffle-price { font-size: 0.9rem; font-weight: 700; color: var(--cocoa-700); margin-top: 4px; }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--cocoa-900);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+      touch-action: manipulation;
+    }
+    .qty-btn.plus { background: var(--cocoa-900); color: #FFF; }
+    .qty-btn:active { transform: scale(0.92); }
+    .qty-val { min-width: 20px; text-align: center; font-weight: 700; font-size: 0.9rem; }
+    .checkout-box {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .checkout-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; margin-bottom: 12px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--cocoa-700); margin-bottom: 5px; }
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(38, 20, 13, 0.14);
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--bg-cream);
+      color: var(--cocoa-900);
+      outline: none;
+    }
+    .field input:focus { border-color: var(--cocoa-900); background: #FFF; }
+    .option-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .opt-pill {
+      padding: 11px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(38, 20, 13, 0.12);
+      background: var(--bg-cream);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cocoa-700);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.12s ease;
+      touch-action: manipulation;
+    }
+    .opt-pill.active { background: var(--cocoa-900); color: #FFF; border-color: var(--cocoa-900); }
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px 46px;
+      z-index: 50;
+      box-shadow: 0 -6px 20px rgba(38, 20, 13, 0.06);
+    }
+    .sticky-inner {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .total-info span { display: block; font-size: 0.72rem; color: var(--cocoa-500); font-weight: 600; }
+    .total-info strong { font-size: 1.15rem; color: var(--cocoa-900); }
+    .wa-btn {
+      flex: 1;
+      max-width: 240px;
+      background: var(--whatsapp);
+      color: #FFF;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 6px 16px rgba(31, 168, 85, 0.22);
+      transition: background 0.15s ease, transform 0.1s ease;
+      touch-action: manipulation;
+    }
+    .wa-btn:hover { background: var(--whatsapp-dark); }
+    .wa-btn:active { transform: scale(0.97); }
+    .wa-btn.is-disabled { background: #BCC5BE; box-shadow: none; opacity: 0.75; }
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      background: var(--cocoa-900);
+      color: #FFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 100;
+      transition: transform 0.25s ease;
+      box-shadow: var(--shadow-lg);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="top-banner">
+    Encomendas até <span>Terça às 20h</span> • Entregas toda <span>Quarta-feira</span>
+  </div>
+  <div id="toast" class="toast">Escolha pelo menos 1 trufa para pedir</div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">JE</div>
+        <div class="brand-text">
+          <h1>JE Trufas</h1>
+          <p>Trufas Artesanais</p>
+        </div>
+      </div>
+      <div class="pill-status">Lote da Semana</div>
+    </header>
+    <section class="hero-card">
+      <div class="hero-image-wrapper">
+        <div class="hero-badge">✦ Produção Artesanal</div>
+        <img src="trufas_vitrine.jpg" alt="Nossas Trufas Artesanais - JE Trufas" />
+      </div>
+      <div class="hero-caption">
+        <h2>Casquinha crocante, recheio cremoso de verdade.</h2>
+        <p>Monte seu pedido abaixo e envie direto no WhatsApp com 1 toque.</p>
+      </div>
+    </section>
+    <div class="section-head">
+      <h3>Escolha seus sabores</h3>
+      <span>45g cada • Feito sob encomenda</span>
+    </div>
+    <div class="menu-list" id="menuList">
+      <div class="truffle-card" id="card-morango">
+        <div class="truffle-thumb">
+          <img src="morango.jpg" alt="Trufa de Morango" onerror="this.onerror=null;this.src='trufas_vitrine.jpg'" />
+        </div>
+        <div class="truffle-info">
+          <span class="truffle-tag">Mais pedida</span>
+          <div class="truffle-title">Trufa de Morango</div>
+          <div class="truffle-desc">Recheio cremoso de morango com casquinha de chocolate ao leite.</div>
+          <div class="truffle-price">R$ 4,50</div>
+        </div>
+        <div class="qty-control">
+          <button type="button" class="qty-btn minus" aria-label="Remover Morango" onclick="jeAdjust('morango', -1)">−</button>
+          <span class="qty-val" id="qty-morango">0</span>
+          <button type="button" class="qty-btn plus" aria-label="Adicionar Morango" onclick="jeAdjust('morango', 1)">+</button>
+        </div>
+      </div>
+      <div class="truffle-card" id="card-maracuja">
+        <div class="truffle-thumb">
+          <img src="maracuja.jpg" alt="Trufa de Maracujá" onerror="this.onerror=null;this.src='trufas_vitrine.jpg'" />
+        </div>
+        <div class="truffle-info">
+          <span class="truffle-tag">Azedinho refrescante</span>
+          <div class="truffle-title">Trufa de Maracujá</div>
+          <div class="truffle-desc">Mousse trufada de maracujá natural com casquinha crocante.</div>
+          <div class="truffle-price">R$ 4,50</div>
+        </div>
+        <div class="qty-control">
+          <button type="button" class="qty-btn minus" aria-label="Remover Maracujá" onclick="jeAdjust('maracuja', -1)">−</button>
+          <span class="qty-val" id="qty-maracuja">0</span>
+          <button type="button" class="qty-btn plus" aria-label="Adicionar Maracujá" onclick="jeAdjust('maracuja', 1)">+</button>
+        </div>
+      </div>
+      <div class="truffle-card" id="card-brigadeiro">
+        <div class="truffle-thumb">
+          <img src="brigadeiro.jpg" alt="Trufa de Brigadeiro" onerror="this.onerror=null;this.src='trufas_vitrine.jpg'" />
+        </div>
+        <div class="truffle-info">
+          <span class="truffle-tag">Clássica</span>
+          <div class="truffle-title">Trufa de Brigadeiro</div>
+          <div class="truffle-desc">Brigadeiro gourmet cremoso feito com cacau 50%.</div>
+          <div class="truffle-price">R$ 4,00</div>
+        </div>
+        <div class="qty-control">
+          <button type="button" class="qty-btn minus" aria-label="Remover Brigadeiro" onclick="jeAdjust('brigadeiro', -1)">−</button>
+          <span class="qty-val" id="qty-brigadeiro">0</span>
+          <button type="button" class="qty-btn plus" aria-label="Adicionar Brigadeiro" onclick="jeAdjust('brigadeiro', 1)">+</button>
+        </div>
+      </div>
+      <div class="truffle-card" id="card-ninho">
+        <div class="truffle-thumb">
+          <img src="ninho.jpg" alt="Trufa de Ninho" onerror="this.onerror=null;this.src='trufas_vitrine.jpg'" />
+        </div>
+        <div class="truffle-info">
+          <span class="truffle-tag">Sucesso garantido</span>
+          <div class="truffle-title">Trufa de Ninho</div>
+          <div class="truffle-desc">Creme suave de leite Ninho envolto em chocolate nobre.</div>
+          <div class="truffle-price">R$ 5,00</div>
+        </div>
+        <div class="qty-control">
+          <button type="button" class="qty-btn minus" aria-label="Remover Ninho" onclick="jeAdjust('ninho', -1)">−</button>
+          <span class="qty-val" id="qty-ninho">0</span>
+          <button type="button" class="qty-btn plus" aria-label="Adicionar Ninho" onclick="jeAdjust('ninho', 1)">+</button>
+        </div>
+      </div>
+    </div>
+    <section class="checkout-box">
+      <h3>Detalhes da entrega</h3>
+      <div class="field">
+        <label for="clientName">Seu nome</label>
+        <input type="text" id="clientName" placeholder="Ex.: Lucas Silva" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label>Onde vamos te entregar na quarta?</label>
+        <div class="option-pills" id="locationPills">
+          <button type="button" class="opt-pill active" id="loc-parque-social" onclick="jeSetLocation('Parque Social', this)">Parque Social</button>
+          <button type="button" class="opt-pill" id="loc-parque-cidade" onclick="jeSetLocation('Parque da Cidade', this)">Parque da Cidade</button>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom: 0;">
+        <label>Forma de pagamento</label>
+        <div class="option-pills" id="paymentPills">
+          <button type="button" class="opt-pill active" id="pay-pix" onclick="jeSetPayment('Pix', this)">Pix</button>
+          <button type="button" class="opt-pill" id="pay-dinheiro" onclick="jeSetPayment('Dinheiro', this)">Dinheiro</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="total-info">
+        <span id="itemCountText">0 trufas selecionadas</span>
+        <strong id="totalPriceText">R$ 0,00</strong>
+      </div>
+      <button type="button" class="wa-btn is-disabled" id="sendWaBtn" onclick="jeSendOrder()">
+        Fazer Pedido
+      </button>
+    </div>
+  </div>
+  <script>
+    var JE_PHONE = "5571996786561";
+    var JE_BRAND = "JE Trufas";
+    var JE_ITEMS = {
+      morango: { name: "Trufa de Morango", price: 4.50 },
+      maracuja: { name: "Trufa de Maracujá", price: 4.50 },
+      brigadeiro: { name: "Trufa de Brigadeiro", price: 4.00 },
+      ninho: { name: "Trufa de Ninho", price: 5.00 }
+    };
+    var JE_QTY = { morango: 0, maracuja: 0, brigadeiro: 0, ninho: 0 };
+    var JE_LOC = "Parque Social";
+    var JE_PAY = "Pix";
+
+    function jeFormatMoney(num) {
+      var val = Number(num) || 0;
+      return "R$ " + val.toFixed(2).replace(".", ",");
+    }
+
+    function jeShowAlert(msg) {
+      var toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.className = "toast show";
+      setTimeout(function () { toast.className = "toast"; }, 2400);
+    }
+
+    function jeRefreshBar() {
+      var totalCount = 0;
+      var totalPrice = 0;
+      for (var key in JE_ITEMS) {
+        if (JE_ITEMS.hasOwnProperty(key)) {
+          var q = JE_QTY[key] || 0;
+          totalCount += q;
+          totalPrice += q * JE_ITEMS[key].price;
+        }
+      }
+      var countEl = document.getElementById("itemCountText");
+      var priceEl = document.getElementById("totalPriceText");
+      var btnEl = document.getElementById("sendWaBtn");
+      if (countEl) {
+        countEl.textContent = totalCount === 1 ? "1 trufa selecionada" : totalCount + " trufas selecionadas";
+      }
+      if (priceEl) priceEl.textContent = jeFormatMoney(totalPrice);
+      if (btnEl) btnEl.className = totalCount > 0 ? "wa-btn" : "wa-btn is-disabled";
+    }
+
+    function jeAdjust(id, delta) {
+      if (!JE_QTY.hasOwnProperty(id)) return;
+      var next = (JE_QTY[id] || 0) + delta;
+      if (next < 0) next = 0;
+      JE_QTY[id] = next;
+      var qtySpan = document.getElementById("qty-" + id);
+      var cardDiv = document.getElementById("card-" + id);
+      if (qtySpan) qtySpan.textContent = String(next);
+      if (cardDiv) cardDiv.className = next > 0 ? "truffle-card selected" : "truffle-card";
+      jeRefreshBar();
+    }
+
+    function jeSetLocation(loc, btnEl) {
+      JE_LOC = loc;
+      var b1 = document.getElementById("loc-parque-social");
+      var b2 = document.getElementById("loc-parque-cidade");
+      if (b1) b1.className = "opt-pill";
+      if (b2) b2.className = "opt-pill";
+      if (btnEl) btnEl.className = "opt-pill active";
+    }
+
+    function jeSetPayment(pay, btnEl) {
+      JE_PAY = pay;
+      var p1 = document.getElementById("pay-pix");
+      var p2 = document.getElementById("pay-dinheiro");
+      if (p1) p1.className = "opt-pill";
+      if (p2) p2.className = "opt-pill";
+      if (btnEl) btnEl.className = "opt-pill active";
+    }
+
+    function jeSendOrder() {
+      var lines = [];
+      var total = 0;
+      for (var key in JE_ITEMS) {
+        if (JE_ITEMS.hasOwnProperty(key)) {
+          var q = JE_QTY[key] || 0;
+          if (q > 0) {
+            var sub = q * JE_ITEMS[key].price;
+            total += sub;
+            lines.push("• " + q + "x " + JE_ITEMS[key].name + " (" + jeFormatMoney(sub) + ")");
+          }
+        }
+      }
+      if (lines.length === 0) {
+        jeShowAlert("Toque no + para escolher pelo menos 1 trufa");
+        return;
+      }
+      var nameEl = document.getElementById("clientName");
+      var clientName = nameEl && nameEl.value ? nameEl.value.trim() : "";
+      var header = clientName
+        ? "Olá! Meu nome é *" + clientName + "* e gostaria de fazer um pedido na *" + JE_BRAND + "*:"
+        : "Olá! Gostaria de fazer um pedido na *" + JE_BRAND + "*:";
+      var msg = [
+        header,
+        "",
+        lines.join("\n"),
+        "",
+        "*Total:* " + jeFormatMoney(total),
+        "*Entrega (Quarta):* " + JE_LOC,
+        "*Pagamento:* " + JE_PAY
+      ].join("\n");
+      var waLink = "https://wa.me/" + JE_PHONE + "?text=" + encodeURIComponent(msg);
+      window.location.href = waLink;
+    }
+
+    jeRefreshBar();
+  </script>
+</body>
+</html>
