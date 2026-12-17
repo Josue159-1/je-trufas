@@ -106,37 +106,76 @@
       padding: 18px 16px 10px;
     }
 
-    /* INFO RÁPIDA EM FAIXA */
-    .info-strip {
+    /* BLOCO EDITORIAL DE INFORMAÇÕES */
+    .info-panel {
+      background: linear-gradient(145deg, #2d150c, #421f12);
+      border: 1px solid rgba(226, 182, 126, 0.35);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 22px;
+      color: #fff8f1;
+      box-shadow: 0 10px 24px rgba(34, 16, 9, 0.14);
+    }
+
+    .info-panel-topo {
       display: flex;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: #fff;
-      border: 1px solid #e7d4c5;
-      border-radius: 14px;
-      padding: 12px 10px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 14px rgba(43, 24, 16, 0.05);
-      text-align: center;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 236, 214, 0.14);
     }
 
-    .info-item {
-      flex: 1;
+    .info-panel-titulo {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f8e4c8;
+      letter-spacing: 0.3px;
     }
 
-    .info-item small {
-      display: block;
+    .info-panel-tag {
       font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #f3d3a4;
+      background: rgba(243, 211, 164, 0.14);
+      border: 1px solid rgba(243, 211, 164, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+
+    .info-row span {
+      color: #dec7b5;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: #8c6b58;
-      margin-bottom: 2px;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
-    .info-item strong {
-      font-size: 0.82rem;
-      color: #341a0f;
+    .info-row strong {
+      color: #fffaf4;
+      font-weight: 700;
+      text-align: right;
     }
 
     .section-title {
@@ -458,27 +497,33 @@
     <img class="hero-img" src="trufas_vitrine.jpg" alt="Vitrine JE Trufas" />
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <div class="hero-badge">Encomendas até terça-feira</div>
+      <div class="hero-badge">Encomendas até terça às 20h</div>
       <h1>JE Trufas</h1>
       <p>Trufas artesanais feitas sob encomenda com recheios cremosos • Entregas às quartas</p>
     </div>
   </header>
 
   <main class="container">
-    <div class="info-strip">
-      <div class="info-item">
-        <small>Prazo</small>
-        <strong>Até Terça</strong>
+    <section class="info-panel" aria-label="Informações da encomenda">
+      <div class="info-panel-topo">
+        <span class="info-panel-titulo">Como funciona a encomenda</span>
+        <span class="info-panel-tag">Lote semanal</span>
       </div>
-      <div class="info-item">
-        <small>Entrega</small>
-        <strong>Quarta-feira</strong>
+      <div class="info-grid">
+        <div class="info-row">
+          <span>Prazo</span>
+          <strong>Terça até 20h</strong>
+        </div>
+        <div class="info-row">
+          <span>Entrega</span>
+          <strong>Quarta-feira • Parque Social ou Parque da Cidade</strong>
+        </div>
+        <div class="info-row">
+          <span>Pagamento</span>
+          <strong>Pix ou Dinheiro</strong>
+        </div>
       </div>
-      <div class="info-item">
-        <small>Pagamento</small>
-        <strong>Pix ou Dinheiro</strong>
-      </div>
-    </div>
+    </section>
 
     <div class="section-title">Escolha os seus sabores</div>
     <div id="lista-produtos"></div>
